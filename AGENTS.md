@@ -330,6 +330,15 @@ WOODEX OS, the admin that everything is moving into (§1). Its record is `docs/l
   prove the lock like any change, by the suite. The audit (`audit.yml`, `scripts/audit-advisories.mjs`) fails
   on an advisory of **any** severity that is not in `docs/woodex-os/acceptance/advisories.json`: move the
   package, or add an entry with its reason and a row of the decision log.
+  - **Read the audit at the start of every round**: `gh run list --workflow audit.yml --limit 6`. It runs on
+    `main` every Monday, and from 7 to 28 December 2026 it failed four times with 78 advisories and nobody was
+    told. Since then a failure on `main` opens the issue "The audit of the packages failed" and the first pass
+    closes it (`scripts/audit-tell.sh`, the last job of `audit.yml`; tried by `scripts/test-audit-tell.mjs`).
+    All of a job's findings are in its log; an annotation is cut at 4,096 characters.
+  - **npm: name the version, and take one that is at least two weeks old** (`npm install <package>@<version>`
+    with `--before=<the day two weeks ago>`), no further than the cure needs. `npm audit fix` by itself takes
+    versions published the day before, and `--force` goes back to a version of 2022 for one package. Composer's
+    workflow takes the newest of everything, whatever its age (master list T-201).
 - **A comment that names a decision, a document or a requirement must lead somewhere.** `D-58`, `docs/06 §4`
   and `QUO-006` are records of the Interior studio's system, from which this code came; three of its documents
   are kept unchanged in `docs/laravel-os/source/` and are never edited. This product's own decisions are

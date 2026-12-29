@@ -92,6 +92,13 @@ jobs:
         # workflow; here its judgement is tried without a network, one change at a time: a reason taken out, an
         # advisory that is not on the list, an entry that nothing reports any more.
         run: node scripts/test-audit-advisories.mjs
+      - name: A failed audit of the packages opens an issue, and a passed one closes it
+        # The last job of audit.yml tells of a failed audit on main by an issue (scripts/audit-tell.sh, master
+        # list T-071): from 7 to 28 December 2026 the weekly audit failed four times and nobody was told. That
+        # script runs for real only when something is wrong, so a fault in it would be silent; here it is tried
+        # with a stand-in for GitHub: what it writes when an audit fails, when both pass again, on a working
+        # branch, for a proof, and when GitHub refuses it.
+        run: node scripts/test-audit-tell.mjs
       - name: Every decision, document and requirement the Laravel admin's code names can be looked up
         # The admin's code came from the Interior studio's system and says why a thing is so by naming that
         # system's records: "D-58", "docs/06 §4", "QUO-006". Three of those records are kept, unchanged, in

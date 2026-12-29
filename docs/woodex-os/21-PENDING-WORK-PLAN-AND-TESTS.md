@@ -21,7 +21,7 @@ four of them. A large line can take more than one.
 ## The short version
 
 <!-- generated:short — written by scripts/verify-plan.mjs --write; do not edit by hand -->
-1. **111 lines of the list are not done.** 15 can start now and need nobody: they are planned in 11 rounds (§2). 30 wait for you (§3). 66 wait for an earlier line (§4), and 53 of those stand behind an answer of yours.
+1. **112 lines of the list are not done.** 16 can start now and need nobody: they are planned in 12 rounds (§2). 30 wait for you (§3). 66 wait for an earlier line (§4), and 53 of those stand behind an answer of yours.
 2. **The next round** is round 1: T-192, `/api/v1`: series, filters and search.
 3. **The answers of yours that the most lines stand behind:** T-006, Install the trial site on Hostinger (document 24) and send its address (23 lines) · T-003, Give Furniture's price list, terms, quotation wording and who signs (8 lines) · T-004, Say who may approve what, and each role's discount limit (5 lines) · T-008, Confirm the currency (PKR) and the tax rules (3 lines) · T-011, Decide product options, and the stock rule: from stock or made to order (3 lines).
 4. **1 critical defect is open:** D-002, The owner password of the old dashboard was printed in a public document — T-021, which waits for you.
@@ -35,12 +35,12 @@ four of them. A large line can take more than one.
 <!-- generated:numbers — written by scripts/verify-plan.mjs --write; do not edit by hand -->
 |  |  |
 |---|---|
-| Lines on the list | 163 |
+| Lines on the list | 164 |
 | Done | 52 |
-| **Can start now, needing nobody** | **15**, in 11 rounds (§2) |
+| **Can start now, needing nobody** | **16**, in 12 rounds (§2) |
 | **Wait for you** | **30** (§3) |
 | Wait for an earlier line | 66 (§4): 53 stand behind an answer of yours · 5 stand behind lines that need nobody · 8 go with a wave, a date or an event |
-| Not done, by priority | 24 P0, 52 P1, 28 P2, 7 P3 |
+| Not done, by priority | 24 P0, 52 P1, 29 P2, 7 P3 |
 <!-- /generated:numbers -->
 
 ---
@@ -196,7 +196,25 @@ protection is taken away once, by hand, and the test must go red.
 - **Tried against:** Done on 17 November: a forced failure opened issue #38, and the next proof closed it.
 - **The way back:** Nothing changes on any site.
 
-### Round 7 — Without a mouse; help, pinned and recent screens
+### Round 7 — An age for Composer's packages
+
+**Lines:** T-201 · **Why here:** Found on 29 December, while the failed audit was cured: npm's packages are moved by name, to versions at least two weeks old, and Composer's update takes the newest of everything. Small, and it protects every round after it. · **When it is merged, these can start:** no waiting line.
+
+#### T-201 · P2 · small — An age for Composer's packages
+
+- **Done when** (the list): A run of the workflow names each package it held back for its age and each young one it moved because of an advisory; the rule is tried with made-up lock files in the shop's gate
+- **Found on 28 November 2026:** The workflow `composer-update.yml` runs `composer update --with-all-dependencies` and takes the newest version `composer.json` allows. On 29 December it moved 75 packages: 49 had been published on or after 15 December, and three on the day itself (`livewire/livewire` 4.4.14, `league/commonmark` 2.12.1, `phpunit/php-code-coverage` 14.7.3). The lock file names the day of every version (`time`), so an age can be read without asking anybody. Sixteen of the 75 had an advisory against their version of before; for one of them, `nesbot/carbon`, the corrected version was three days old.
+- **What is built:**
+  1. After the update the workflow reads the day of every version that moved from the new lock file, and names in a notice each one younger than fourteen days.
+  2. A young package with no advisory against its version of before is held at the newest version that is old enough, by a second run of the update with that version named. One with an advisory moves, and the notice says which advisory.
+  3. The number of days and the reason for it stand in the workflow's heading and in `AGENTS.md`.
+- **Tests written:**
+  1. A script reads the old lock file, the new one and Composer's audit of the old one, and says which packages are to be held and which an advisory excuses. It is tried with made-up lock files in the shop's gate: a young package without an advisory is held, a young one with an advisory moves, an old one moves.
+- **In a browser:** nothing; this line has no screen.
+- **Tried against:** With the excuse for an advisory taken out, the test names the corrected package as held; with every package counted as old, the test names the young one that moved.
+- **The way back:** The workflow writes only to a working branch. With the rule taken out it does what it does today.
+
+### Round 8 — Without a mouse; help, pinned and recent screens
 
 **Lines:** T-054, T-046 · **Why here:** T-054 is P1, and the accessibility review of gate A waits for it. The new entries of the top bar get their keyboard tests from the first day. · **When it is merged, these can start:** T-047 (Search finds a screen by keyword and by its old name).
 
@@ -233,7 +251,7 @@ protection is taken away once, by hand, and the test must go red.
 - **Tried against:** With the check of the person's rights taken out, "is not offered" fails.
 - **The way back:** One migration that only adds; its way back removes the table.
 
-### Round 8 — Every shared part on one screen; a slow list and a lost connection
+### Round 9 — Every shared part on one screen; a slow list and a lost connection
 
 **Lines:** T-050, T-051 · **Why here:** Both waited for the shared table (T-041), and both are P2. The first is a criterion of gate A ("shared component examples"). The second finishes the five states: the table can say "loading" since 20 November and no screen says it. · **When it is merged, these can start:** no waiting line.
 
@@ -270,7 +288,7 @@ protection is taken away once, by hand, and the test must go red.
 - **Tried against:** With the notice taken out, the journey step fails where it reads it.
 - **The way back:** Views and one small script; the built files change. The notice can be taken out alone, and a late list made an early one again by one word.
 
-### Round 9 — Lighter pages; nothing smaller than 12 px
+### Round 10 — Lighter pages; nothing smaller than 12 px
 
 **Lines:** T-052, T-049 · **Why here:** Both change the same shared parts: the menu, the top bar, the search. · **When it is merged, these can start:** no waiting line.
 
@@ -305,7 +323,7 @@ protection is taken away once, by hand, and the test must go red.
 - **The way back:** Views and the stylesheets; the bundle is rebuilt and committed.
 - **Yours:** If a place cannot take 12 px, it is shown to you as a named exception to accept or refuse.
 
-### Round 10 — The content policy without `eval`
+### Round 11 — The content policy without `eval`
 
 **Lines:** T-072 · **Why here:** After the rounds that replace whole parts of the views (the table, the dashboard, the top bar, the menu), so that nothing is converted twice; and before the screen pass, which its test then holds to the strict form from the first view. · **When it is merged, these can start:** no waiting line.
 
@@ -327,7 +345,7 @@ protection is taken away once, by hand, and the test must go red.
 - **Tried against:** With one arrow function left in a view, the crawl reports the refusal and fails.
 - **The way back:** `SECURITY_CSP=report` or `off` on the site; or the strict build off and the word back in the policy, in one commit.
 
-### Round 11 — The screen pass, area by area
+### Round 12 — The screen pass, area by area
 
 **Lines:** T-045 · **Why here:** P1, and last all the same: it is the largest line, several rounds of its own, one for each area in the order you set (DL-008): E-commerce, CRM, Sales, then the others. Every round before it changes a part it builds on. · **When it is merged, these can start:** no waiting line.
 
@@ -472,7 +490,7 @@ answer is added here.
 
 | # | Pri | Task | Waits for | Stands behind | Done when |
 |---|---|---|---|---|---|
-| T-047 | P3 | Search finds a screen by keyword and by its old name | T-046 | T-046 (round 7) | "stock" finds Stock Ledger; "clients" finds Contacts |
+| T-047 | P3 | Search finds a screen by keyword and by its old name | T-046 | T-046 (round 8) | "stock" finds Stock Ledger; "clients" finds Contacts |
 | T-115 | P2 | The page-builder prototype (gate C) | T-192 — Building the prototype needs nobody, and what it needs of the catalogue is there since 27 November: the published products at `/api/v1`. It stands behind T-192 by order, not by need: the lines of the product link are finished first. Accepting it is yours: gate C. | T-192 (round 1) | The owner accepts the prototype before any broad build |
 | T-116 | P2 | Website Studio on Puck | T-115 | T-192 (round 1) | A page is edited, approved, published and rolled back |
 | T-117 | P2 | Today's pages moved into the page builder | T-116 | T-192 (round 1) | Selected pages are approved; the old content is kept |
@@ -515,7 +533,7 @@ of them pass on its last commit.
 | The map of the old system's tables (`scripts/verify-table-map.mjs`, itself tried by `scripts/test-verify-table-map.mjs`) | CI, in `build-and-test` on every push. The live database is read by hand, reading only, when the map is brought up to date | 73 rows: 29 move, 35 wait, 9 stay; the map agrees with the old schema files, the admin's migrations, its menu, the master list and document 36. The check fails in each of the 29 mistakes made for it (CI, `da09370`). The live database was last read on 20 November at 06:58 UTC | A table of the old system without a place in the admin; a target table that no migration creates; a line or a wave that is not the list's; a screen that is not in the menu; a document that says something else than the file |
 | What the admin is told about the old system: its shape, and the rules an importer follows (`scripts/verify-old-shape.mjs`, itself tried by `scripts/test-verify-old-shape.mjs`) | CI, in `build-and-test` on every push. In the sandbox the check takes four seconds and its test about 35 | 73 tables: the key is one number in 65, one text in 6, two columns in 2. 42 columns list their words (185 words); 13 of them are in tables that move, and of their 64 words 50 have a place in the admin and 14 a written reason for none. 32 unique columns have a rule. 35 names for the old numbers. Both files agree with the old schema, the old API's code and the map, and document 36 §8 and §9 show them. The test of the check holds 64 of 64 (sandbox, 20 November; in CI on the commit that carries report 38) | A migration of the old system that adds a table, a key or a word without the admin being told; a word of a table that moves with neither a place nor a reason; a word sent to a value the admin's list does not have; a rule about a column the old system does not have; document 36 saying something else than the two files |
 | A value of the old system on each database server, and the old number of a record (`platform/tests/Feature/OldSystem`) | Part of the Laravel suite, so in the sandbox on SQLite and in CI on MySQL 8.4, MariaDB 10.11 and MariaDB 11.4 | 66 tests pass on each of the three servers (CI, `fc9c5bc`) and in the sandbox. Each kind of value is written to a table of the admin and read back; where the servers differ, what each does is pinned. Tried against 38 mistakes, each noticed (report 38) | A server that treats a time, a long text, a JSON block or two spellings of one value otherwise than pinned; money rounded instead of refused; a time handed over on the wrong clock; a word of the old system without a place; a unique column of a table an importer writes to without a written rule; a file that writes `legacy_refs` beside the one class; an importer's name that could meet another's |
-| Known weaknesses in the packages (`audit.yml`) | CI, when a lock file changes and every Monday | green on `cc9b695` (20 November, the run of pull request #52). Composer: no advisory, every package named in `composer.json` at its newest version. npm: one advisory, accepted with its reason on the list; 64 packages named in a `package.json` have a newer version. Before the update the same audit failed on the branch and named Laravel's advisory, as it must | An advisory of any severity that is not on the written list (`docs/woodex-os/acceptance/advisories.json`), an entry of the list without a reason, an entry that nothing reports any more, an advisory whose severity has risen |
+| Known weaknesses in the packages (`audit.yml`) | CI, when a lock file changes and every Monday | green on the branch on 29 December, after it had failed on `main` on 7, 14, 21 and 28 December and told nobody (D-087, D-088): 9 advisories of npm and 69 of Composer, published since 28 November. Composer: no advisory after 75 packages moved. npm: two advisories of one copy of one package, each accepted with its reason on the list. Before that: green on `cc9b695` (20 November) and, after seven advisories against Symfony, on 27 November (D-081) | A package with a published advisory that nobody has weighed, of any severity; an accepted advisory whose reason is gone, that is no longer reported, or that has become worse. Since 29 December a failure on `main` opens an issue, and the first pass closes it |
 | What the admin's code names can be looked up (`scripts/verify-code-references.mjs`, itself tried by `scripts/test-verify-code-references.mjs`) | CI, job `build-and-test` of `ci.yml`, on every push | 1,065 names in 624 files: 47 decisions, 119 requirements and the studio's three documents are looked up; 22 other documents of the studio, five decisions the studio never wrote down and four names that only look like a requirement code are listed by hand, each with its reason. The three documents have the checksums of the studio's files. The test changes one thing at a time in a copy, 24 times, and each is noticed; three more checks must pass, and do (CI, `cc9b695`) | A comment that explains the code by a decision, a document or a requirement nobody can read here; one of the studio's documents edited |
 | The live sites from outside (`live-check-after-merge.yml`) | GitHub, eight minutes after every merge into `main`, and on a timer (T-142) | after the merge of pull request #53 (run 44873131273, 21 November, 06:04 UTC, on `86db34d`) every point held: 52 for the admin, and the shop's. **The timed run of 11:49 UTC failed** (run 44900916067, issue #54): three files asked by name answered a redirect, because every module had been switched on in the Vercel project at 07:33 UTC. Cured with pull request #55. Since then the check asks for ten files by name, reads `platform/tools/vercel/as-deployed.conf` and fails when the live demo does not run with the modules that file names. Run from the branch at 13:10 UTC (run 44907513806), it held: the five files that the live code still redirected were written down as "after the merge", and the live demo ran with every module, as the file says | A live site that does not answer as it should after a merge, or that runs with settings nothing rehearsed. A failure opens an issue |
 | Each new test, tried once against its protection taken away | By hand, when the test is written; recorded in the round's report | done for the security, policy and request-number tests of 17 November, for the journey steps of 18 November (report 27), for the two-writers command and its tests (report 28), for the contract test, the idempotency key and the enquiry's turn (report 30), for the shared table and its count (report 34), for the cards on a phone, in the tests and in the journey (report 35), for the search-path suite and the check of the table map (report 37), and for the conversions, the old numbers of records (38 mistakes, each noticed) and the check of the two files they read (report 38); for the one-year rule, the size of the function, the cold-start mark, the list of accepted advisories and the check of what the code names (report 39); for the dashboard's numbers, in the test and in the journey (report 40); for the website's router with a file's name, in the tests, in the check of the entry and in the outside check, for the address that the Forms screen named, and for a live demo that does not run with the modules of the file (report 41) | A test that would pass whatever the code does |

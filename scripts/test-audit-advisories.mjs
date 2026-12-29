@@ -30,15 +30,22 @@ ok(`the real list is whole: ${real.entries.length} accepted, each with a reason,
 // --- what the two managers answer, built from the real list ---------------------------------------------------------
 const npmEntries = real.entries.filter((entry) => entry.manager === 'npm');
 const composerEntries = real.entries.filter((entry) => entry.manager === 'composer');
-/** `npm audit --json` when it reports exactly these advisories. */
+/**
+ * `npm audit --json` when it reports exactly these advisories. npm answers with one entry for each package, and
+ * every advisory of that package is in its `via`: since 29 December 2026 the real list accepts two advisories of
+ * one copy of one package, and a stand-in that kept one advisory a package said that npm no longer reports the other.
+ */
+const RANK = ['info', 'low', 'moderate', 'high', 'critical'];
 const npmReport = (advisories) => {
   const vulnerabilities = {};
   for (const advisory of advisories) {
-    vulnerabilities[advisory.package] = {
-      name: advisory.package, severity: advisory.severity, isDirect: false,
-      via: [{ source: 1, name: advisory.package, dependency: advisory.package, title: advisory.title ?? 'a fault', url: `https://github.com/advisories/${advisory.id}`, severity: advisory.severity, range: '<9.9.9' }],
+    const entry = (vulnerabilities[advisory.package] ??= {
+      name: advisory.package, severity: advisory.severity, isDirect: false, via: [],
       effects: ['a-package-that-depends-on-it'], range: '<9.9.9', nodes: [`node_modules/${advisory.package}`], fixAvailable: false,
-    };
+    });
+    entry.via.push({ source: entry.via.length + 1, name: advisory.package, dependency: advisory.package, title: advisory.title ?? 'a fault', url: `https://github.com/advisories/${advisory.id}`, severity: advisory.severity, range: '<9.9.9' });
+    // npm gives a package the highest severity among its advisories.
+    if (RANK.indexOf(advisory.severity) > RANK.indexOf(entry.severity)) entry.severity = advisory.severity;
     // A package that merely depends on a faulty one is in npm's answer too; it is not an advisory of its own.
     vulnerabilities['a-package-that-depends-on-it'] = { name: 'a-package-that-depends-on-it', severity: advisory.severity, isDirect: true, via: [advisory.package], effects: [], range: '*', nodes: ['node_modules/a-package-that-depends-on-it'], fixAvailable: false };
   }
@@ -79,7 +86,7 @@ const mustFail = (name, result, says) => {
 // --- as it is ------------------------------------------------------------------------------------------------------
 const first = npmEntries[0];
 assert.ok(first, 'the real list has no npm entry: write the cases below for what it has');
-mustPass('npm reports exactly what the list accepts: passes, and names what is accepted', run('npm', npmReport(npmEntries), copy()), [`${first.id} in ${first.package}`, 'no advisory that is not on the list']);
+mustPass('npm reports exactly what the list accepts: passes, and names every one that is accepted', run('npm', npmReport(npmEntries), copy()), [...npmEntries.map((entry) => `${entry.id} in ${entry.package}`), `${npmEntries.length} known advisory(ies), ${npmEntries.length} accepted`, 'no advisory that is not on the list']);
 mustPass('Composer reports exactly what the list accepts: passes', run('composer', composerReport(composerEntries.map((entry) => ({ package: entry.package, advisoryId: entry.id, severity: entry.severity }))), copy()), 'no advisory that is not on the list');
 
 // --- the list, one fault at a time ----------------------------------------------------------------------------------
