@@ -9,9 +9,21 @@
       "title": "PostCSS: quadratic complexity in flat selector parsing allows CPU exhaustion",
       "where": "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser 6.0.10. The copy every other package uses is 6.1.6, which is corrected.",
       "reason": "The fault lets a very long selector keep the parser busy. This copy is used by one package, @tailwindcss/typography, and only while the shop's stylesheet is built: the selectors it reads are the ones written in this repository, and nothing a visitor sends reaches it. It is not part of what the shop serves. @tailwindcss/typography names exactly 6.0.10 in every version it has published (0.5.20 is the newest, read on 20 November 2026), so there is no corrected version to move to; what npm offers instead is version 0.5.4 of 2022, a step back that would change how text pages look.",
-      "falls_away_when": "@tailwindcss/typography publishes a version that names a corrected postcss-selector-parser (6.1.5 or newer). The audit then stops reporting it and fails until this entry is taken out.",
+      "falls_away_when": "@tailwindcss/typography publishes a version that names a corrected postcss-selector-parser (6.1.5 or newer for this advisory; 6.1.6 or newer ends the second one of the same copy as well). The audit then stops reporting it and fails until this entry is taken out.",
       "accepted_on": "2026-11-20",
       "decision": "DL-043"
+    },
+    {
+      "id": "GHSA-67xj-gfww-g738",
+      "manager": "npm",
+      "package": "postcss-selector-parser",
+      "severity": "moderate",
+      "title": "postcss-selector-parser: Quadratic complexity in selector parsing allows CPU exhaustion",
+      "where": "node_modules/@tailwindcss/typography/node_modules/postcss-selector-parser 6.0.10, the same copy as GHSA-rj75-hqrm-r3gf. The copy every other package uses is 6.1.6, which is corrected.",
+      "reason": "A second fault of the same kind in the same copy: four ways in which a made-up selector of tens of kilobytes keeps the parser busy for seconds. The advisory itself says who is exposed: a service that parses selectors a stranger sends, and not a build that reads its own stylesheet. This copy is used by one package, @tailwindcss/typography, and only while the shop's stylesheet is built: the selectors it reads are the ones written in this repository, nothing a visitor sends reaches it, and it is not part of what the shop serves. @tailwindcss/typography names exactly 6.0.10 in every version it has published (0.5.20 is still the newest, read on 29 December 2026), so there is no corrected version to move to; what npm offers instead is version 0.5.4 of 2022. Forcing the corrected parser under the plugin with an `overrides` rule was weighed and not done: the plugin's authors name one exact version of that parser on purpose, and the rule would make the stylesheet of the text pages depend on a pairing they have not published.",
+      "falls_away_when": "@tailwindcss/typography publishes a version that names postcss-selector-parser 6.1.6 or newer. The audit then stops reporting it and fails until this entry is taken out.",
+      "accepted_on": "2026-12-29",
+      "decision": "DL-052"
     }
   ]
 }

@@ -1214,6 +1214,36 @@
     "on": "2026-11-28",
     "how": "A basket that the admin has received is emptied, and the next one gets a key of its own (`apps/storefront/src/pages/Quotation.tsx`). Step 13b of the journey reads the header and what the browser keeps after the sending; against the build of before it fails with \"the basket was received and the header still says \\\"Quote basket, 2 items\\\"\". A basket sent to the shop's own database, as on the live shop today, is left as it was: there the builder above the form still prints the same basket and sends it by WhatsApp, and that way of sending ends with the switch."
    }
+  },
+  {
+   "id": "D-087",
+   "severity": "high",
+   "state": "closed",
+   "found": "2026-12-29",
+   "title": "78 advisories against the packages of the shop and of the admin, published since the last merge",
+   "detail": "Read on 29 December from the weekly audit of `main` (run of 28 December): 9 advisories in npm's packages and 69 in Composer's, every one published after the merge of 28 November, none on the list of accepted ones. **Composer, the admin (69: 20 high, 41 medium, 8 low, in 16 packages):** `symfony/http-foundation` 8, among them a made-up upload that points to any file of the server (CVE-2026-149603) and a signed address that can be changed (CVE-2026-149628); `symfony/http-kernel` 7; `symfony/serializer` 7; `symfony/mime` 5; `symfony/routing` 3; `symfony/mailer` 2, one of which lets a line break in a message be sent as a command to the mail server (CVE-2026-149610); `symfony/error-handler` 1; `laravel/framework` 10, all medium, three of them a forwarded header that can turn a page's links and a password-reset mail to another host; `spatie/laravel-medialibrary` 1 high, a file of the server read or deleted when an upload is added to a collection, which is how a product's photograph is kept; `spomky-labs/pki-framework` 13 and `spomky-labs/cbor-php` 1, under the passkeys; `web-auth/webauthn-lib` 1; `guzzlehttp/guzzle` 3; `nesbot/carbon` 4; `league/commonmark` 2; `laravel/fortify` 1, the sign-in's limit of tries got round with characters the database treats as equal. **npm, the shop (9):** `vite` 1 critical, in its development server; `cross-spawn` 1 critical and 2 high, on Windows, under the linter; `react-router` 2 high, in the router of the old dashboard, both about a server that renders pages, which the dashboard has not; `semver` 1 moderate; `minimatch` 1 low; `postcss-selector-parser` 1 moderate, in the copy a Tailwind plugin uses while the stylesheet is built. `main` carried all of them, and so did the admin demo on Vercel, which holds no record of a customer. Of npm's nine only the dashboard's router is in what the shop serves; the others are tools of the build. Nothing was installed on Hostinger. Whether any of them could be used against this application was not tried for each: they were cured.",
+   "lines": [
+    "T-071"
+   ],
+   "closed": {
+    "on": "2026-12-29",
+    "how": "**Composer:** the workflow `composer-update.yml`, started by hand on the branch, wrote a new `platform/composer.lock` (commit `cbcf082`): 75 packages move, `laravel/framework` from 13.44.1 to 13.49.0, the Symfony packages from 8.1.12 to 8.2.2, `spatie/laravel-medialibrary` to 11.25.3, `guzzlehttp/guzzle` to 8.9.1, `spomky-labs/pki-framework` to 1.7.0; each of the 16 packages is past the version its advisories name as corrected, and Composer's audit of the new lock reports none. The whole suite ran on the new packages in the sandbox (2,917 pass, 36 skipped, as before) and in CI on three database servers, and the product journey ran on them. **npm:** eight of the nine are corrected by five packages moved by name, each to a version at least two weeks old and no further than the cure needs (commit `b6264d1`): `react-router` 8.4.0 to 8.5.4, `vite` 8.3.6 to 8.3.8 with the bundler it names, `cross-spawn` 7.0.6 to 7.1.2, `semver` 6.3.1 to 6.3.2, `minimatch` 11.0.9 to 11.0.13. Of the 181 files of the built site one differs from the build of `main`, the old dashboard's script; every file of the shop is the same byte for byte. The ninth, GHSA-67xj-gfww-g738, is accepted with its written reason beside the one of 20 November in the same copy (`docs/woodex-os/acceptance/advisories.json`, DL-052). The audit passes on the branch."
+   }
+  },
+  {
+   "id": "D-088",
+   "severity": "medium",
+   "state": "closed",
+   "found": "2026-12-29",
+   "title": "The weekly audit failed on four Mondays, and nobody was told",
+   "detail": "The audit of the packages runs on `main` every Monday. It passed on 30 November and failed on 7, 14, 21 and 28 December, on the advisories of D-087 as they were published. A failed run on a timer writes to nobody but the owner of the repository, by GitHub's own mail, and is otherwise seen only by whoever opens the Actions page; the workflow opened no issue, as the live check does since 20 November. The findings were first read on 29 December, when the owner next wrote. For three weeks the public admin demo ran on packages with known advisories that a Monday's reading would have cured.",
+   "lines": [
+    "T-071"
+   ],
+   "closed": {
+    "on": "2026-12-29",
+    "how": "A run of the audit on `main` in which npm's or Composer's audit fails opens an issue, \"The audit of the packages failed\", with both results, the run and how it is cured; a later failure is added to the same issue; the first run in which both pass closes it (`scripts/audit-tell.sh`, the last job of `audit.yml`). A working branch and a pull request write no issue. The script is tried on every push with a stand-in for GitHub (`scripts/test-audit-tell.mjs`, 17 checks: a failure, a second failure, a pass, a cancelled run, a working branch, a proof, GitHub refusing each call), and nine faults put into it one at a time were each noticed. Against GitHub itself it was started once by hand on the branch with \"Open the issue on purpose\": the issue was opened and closed by the same run. What it does not do: it cures nothing, and it reaches the owner only as GitHub tells him of a new issue."
+   }
   }
  ]
 }

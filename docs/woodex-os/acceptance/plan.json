@@ -118,7 +118,8 @@
     "T-197": "Compression, long life of built files and https on the host",
     "T-198": "The shop's font in its own build",
     "T-199": "A product's five steps to publication, with an approval that is kept",
-    "T-200": "What an open page of the shop costs the admin's host"
+    "T-200": "What an open page of the shop costs the admin's host",
+    "T-201": "An age for Composer's packages"
   },
   "notes": {
     "T-080": "Done on the rehearsal on 17 November. What is left is the same journey on staging.",
@@ -289,6 +290,28 @@
           "browser": [],
           "against": "Done on 17 November: a forced failure opened issue #38, and the next proof closed it.",
           "back": "Nothing changes on any site."
+        }
+      ]
+    },
+    {
+      "name": "An age for Composer's packages",
+      "why": "Found on 29 December, while the failed audit was cured: npm's packages are moved by name, to versions at least two weeks old, and Composer's update takes the newest of everything. Small, and it protects every round after it.",
+      "lines": [
+        {
+          "id": "T-201",
+          "size": "S",
+          "found": "The workflow `composer-update.yml` runs `composer update --with-all-dependencies` and takes the newest version `composer.json` allows. On 29 December it moved 75 packages: 49 had been published on or after 15 December, and three on the day itself (`livewire/livewire` 4.4.14, `league/commonmark` 2.12.1, `phpunit/php-code-coverage` 14.7.3). The lock file names the day of every version (`time`), so an age can be read without asking anybody. Sixteen of the 75 had an advisory against their version of before; for one of them, `nesbot/carbon`, the corrected version was three days old.",
+          "build": [
+            "After the update the workflow reads the day of every version that moved from the new lock file, and names in a notice each one younger than fourteen days.",
+            "A young package with no advisory against its version of before is held at the newest version that is old enough, by a second run of the update with that version named. One with an advisory moves, and the notice says which advisory.",
+            "The number of days and the reason for it stand in the workflow's heading and in `AGENTS.md`."
+          ],
+          "tests": [
+            "A script reads the old lock file, the new one and Composer's audit of the old one, and says which packages are to be held and which an advisory excuses. It is tried with made-up lock files in the shop's gate: a young package without an advisory is held, a young one with an advisory moves, an old one moves."
+          ],
+          "browser": [],
+          "against": "With the excuse for an advisory taken out, the test names the corrected package as held; with every package counted as old, the test names the young one that moved.",
+          "back": "The workflow writes only to a working branch. With the rule taken out it does what it does today."
         }
       ]
     },
@@ -561,8 +584,8 @@
     {
       "check": "Known weaknesses in the packages (`audit.yml`)",
       "where": "CI, when a lock file changes and every Monday",
-      "today": "green on `cc9b695` (20 November, the run of pull request #52). Composer: no advisory, every package named in `composer.json` at its newest version. npm: one advisory, accepted with its reason on the list; 64 packages named in a `package.json` have a newer version. Before the update the same audit failed on the branch and named Laravel's advisory, as it must",
-      "catches": "An advisory of any severity that is not on the written list (`docs/woodex-os/acceptance/advisories.json`), an entry of the list without a reason, an entry that nothing reports any more, an advisory whose severity has risen"
+      "today": "green on the branch on 29 December, after it had failed on `main` on 7, 14, 21 and 28 December and told nobody (D-087, D-088): 9 advisories of npm and 69 of Composer, published since 28 November. Composer: no advisory after 75 packages moved. npm: two advisories of one copy of one package, each accepted with its reason on the list. Before that: green on `cc9b695` (20 November) and, after seven advisories against Symfony, on 27 November (D-081)",
+      "catches": "A package with a published advisory that nobody has weighed, of any severity; an accepted advisory whose reason is gone, that is no longer reported, or that has become worse. Since 29 December a failure on `main` opens an issue, and the first pass closes it"
     },
     {
       "check": "What the admin's code names can be looked up (`scripts/verify-code-references.mjs`, itself tried by `scripts/test-verify-code-references.mjs`)",

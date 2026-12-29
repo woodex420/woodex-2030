@@ -11,15 +11,24 @@ name: Known vulnerabilities in the packages
 #
 # It runs when a lock file or the list changes and once a week, because an advisory can be published for a
 # package that has not changed here.
+#
+# A run on main that fails opens an issue, and the first run on main that passes closes it (the last job). Until
+# 29 December 2026 it told nobody: the timer failed on four Mondays in a row, from 7 December, with 78 findings
+# between npm and Composer, and they were first read when the owner next wrote (master list T-071, defect D-087).
 on:
   workflow_dispatch:
+    inputs:
+      pretend_failure:
+        description: "Open the issue on purpose, to prove that a failed audit opens one (it is closed again by the same run)"
+        type: boolean
+        default: false
   schedule:
     - cron: "41 5 * * 1"
   push:
     branches: [main, "arena/**"]
-    paths: ["package-lock.json", "platform/composer.lock", "docs/woodex-os/acceptance/advisories.json", "scripts/audit-advisories.mjs", ".github/workflows/audit.yml"]
+    paths: ["package-lock.json", "platform/composer.lock", "docs/woodex-os/acceptance/advisories.json", "scripts/audit-advisories.mjs", "scripts/audit-tell.sh", ".github/workflows/audit.yml"]
   pull_request:
-    paths: ["package-lock.json", "platform/composer.lock", "docs/woodex-os/acceptance/advisories.json", "scripts/audit-advisories.mjs", ".github/workflows/audit.yml"]
+    paths: ["package-lock.json", "platform/composer.lock", "docs/woodex-os/acceptance/advisories.json", "scripts/audit-advisories.mjs", "scripts/audit-tell.sh", ".github/workflows/audit.yml"]
 permissions:
   contents: read
 jobs:
@@ -68,3 +77,37 @@ jobs:
         run: |
           composer outdated --locked --direct --format=json > "$RUNNER_TEMP/composer-outdated.json" 2> "$RUNNER_TEMP/composer-outdated.err" || true
           node ../scripts/audit-advisories.mjs newer composer "$RUNNER_TEMP/composer-outdated.json"
+
+  # A failed audit must reach a person. GitHub mails only the owner of the repository about a failed timer, and a
+  # red run on the Actions page is seen by whoever opens that page. An issue is seen by everybody who works on the
+  # repository and stays open until the audit passes again: this job opens one, adds to the one that is open, and
+  # closes it after the first run on main in which both audits pass (scripts/audit-tell.sh; tried with a stand-in
+  # for GitHub by scripts/test-audit-tell.mjs, in the shop's gate). Only for runs on main: the timer, a merge that
+  # changes a lock file, and a run started by hand there. A pull request and a working branch are read by whoever
+  # pushed them.
+  #
+  # To prove it against GitHub itself without waiting for an advisory: start the workflow by hand with "Open the
+  # issue on purpose" ticked, on any branch. The issue then says that it was asked for, and the run closes it.
+  tell:
+    name: A failed audit on main opens an issue, and the next one that passes closes it
+    needs: [npm, composer]
+    if: ${{ always() && (github.ref == 'refs/heads/main' || inputs.pretend_failure == true) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/audit-tell.sh
+          sparse-checkout-cone-mode: false
+      - name: Open an issue, add to the one that is open, or close it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          NPM: ${{ needs.npm.result }}
+          COMPOSER: ${{ needs.composer.result }}
+          ON_MAIN: ${{ github.ref == 'refs/heads/main' && 'yes' || 'no' }}
+          PRETENDED: ${{ inputs.pretend_failure == true && 'yes' || 'no' }}
+        run: bash scripts/audit-tell.sh
